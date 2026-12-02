@@ -1,0 +1,13 @@
+{
+  "body": "Mark which plans need KYC. Checkout for those plans is refused until the user's SEP-12 status is ACCEPTED.\nDone when: a test shows a KYC-required plan is refused before KYC and allowed after; the same run is recorded for the D2 demo.",
+  "claimed_agent": "",
+  "claimed_by": "",
+  "created_at": "2026-12-02T08:46:09.012806Z",
+  "created_by": "axz79",
+  "deleted_at": "",
+  "source": "agent",
+  "status": "todo",
+  "title": "[W3][D2] KYC rules per plan: block checkout until KYC is done",
+  "uid": "0656ed4c25df4f5c86b8b422043b3be7",
+  "updated_at": "2026-12-02T08:46:09.012806Z"
+}

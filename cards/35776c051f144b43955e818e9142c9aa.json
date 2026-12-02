@@ -1,0 +1,13 @@
+{
+  "body": "SEP-10 web auth with the user's Stellar account, and a stellar.toml that publishes WEB_AUTH_ENDPOINT, KYC_SERVER and SIGNING_KEY.\nDone when: the Stellar SDK's SEP-10 client gets a JWT from our server on testnet, and the toml is served at /.well-known/stellar.toml.",
+  "claimed_agent": "",
+  "claimed_by": "",
+  "created_at": "2026-12-02T08:46:08.945373Z",
+  "created_by": "axz79",
+  "deleted_at": "",
+  "source": "agent",
+  "status": "todo",
+  "title": "[W3][D2] SEP-10 sign-in and stellar.toml (SEP-1)",
+  "uid": "35776c051f144b43955e818e9142c9aa",
+  "updated_at": "2026-12-02T08:46:08.945373Z"
+}

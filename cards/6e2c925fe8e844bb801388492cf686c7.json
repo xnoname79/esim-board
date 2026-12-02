@@ -1,0 +1,13 @@
+{
+  "body": "Web module a wallet can embed: pick country and plan, pay in USDC, see the QR code. Demo wallet page that embeds it and signs with Varial (formerly Freighter).\nDone when: in a browser, a tester buys a plan from the demo page with testnet USDC and sees the sandbox QR code; this run is recorded as D1 evidence.",
+  "claimed_agent": "",
+  "claimed_by": "",
+  "created_at": "2026-12-02T08:46:08.901885Z",
+  "created_by": "axz79",
+  "deleted_at": "",
+  "source": "agent",
+  "status": "todo",
+  "title": "[W2][D1] Embeddable checkout module and demo wallet page (Varial signing)",
+  "uid": "6e2c925fe8e844bb801388492cf686c7",
+  "updated_at": "2026-12-02T08:46:08.901885Z"
+}
