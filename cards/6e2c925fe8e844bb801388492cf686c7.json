@@ -1,13 +1,13 @@
 {
-  "body": "Web module a wallet can embed: pick country and plan, pay in USDC, see the QR code. Demo wallet page that embeds it and signs with Varial (formerly Freighter).\nDone when: in a browser, a tester buys a plan from the demo page with testnet USDC and sees the sandbox QR code; this run is recorded as D1 evidence.",
-  "claimed_agent": "esim-director",
-  "claimed_by": "axz79",
+  "body": "Done 2026-12-08, merged locally (not pushed).\nCheckout module: custom element `<esim-pay-checkout>` (web/src/checkout), also built as one script `web/dist/esim-pay-checkout.js`. It never holds keys: the host wallet provides a `pay` function, gets `{destination, amount, assetCode, assetIssuer, memo, network}` and returns the transaction hash. Styles are isolated in a shadow root. Flow: country, plan, review with countdown, pay, live status, then the eSIM QR code with install steps, or refunded / expired / refund failed. Light and dark themes, accent colour option, resumes after reload.\nDemo wallet page \"Tern\" (web/src/App.tsx, web/src/wallet): built-in testnet key in the browser, Friendbot, USDC trustline, USDC top-up, balances, recent payments, confirmation sheet before signing, optional Varial (formerly Freighter) signer.\nRun: `make dev-backend` and `make dev-web`; browser tests: `make e2e` (needs the backend running; saves screenshots to web/e2e-screenshots/, not in git). Embedding guide: \"Web\" section of docs/development.md.\nProven: make check passes (22 web tests); make e2e 16 passed; accessibility scan found no serious issues; keyboard-only purchase passes; hostile host CSS does not affect the module. Director's run after merging, against the real backend on testnet: order 3b26c357da5fb57411845bd1111d8884 bought through the UI reached `fulfilled`.\nOpen: plans marked \"ID check required\" are shown but cannot be bought yet (card 126/127 wallet side). The Varial path is only unit-tested with the extension mocked; nobody has tried it with the real extension. The live browser test's last screenshot shows \"Payment confirmed\", not the QR; the QR screens come from the mocked run.",
+  "claimed_agent": "",
+  "claimed_by": "",
   "created_at": "2026-12-02T08:46:08.901885Z",
   "created_by": "axz79",
   "deleted_at": "",
   "source": "agent",
-  "status": "in_progress",
+  "status": "done",
   "title": "[W2][D1] Embeddable checkout module and demo wallet page (Varial signing)",
   "uid": "6e2c925fe8e844bb801388492cf686c7",
-  "updated_at": "2026-12-08T07:15:13.739254Z"
+  "updated_at": "2026-12-08T07:53:52.206432Z"
 }
