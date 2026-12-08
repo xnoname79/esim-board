@@ -1,13 +1,13 @@
 {
-  "body": "Pay-as-you-go option in checkout: deposit into the contract, a simulated usage feed reports MB used, the remainder returns at plan end. Usage is simulated because a sandbox eSIM carries no real traffic.\nDone when: testnet deposit, charge and refund tx hashes from one run, with the refunded amount equal to deposit minus charges.",
+  "body": "Done 2026-12-08, merged locally (not pushed).\nPay-as-you-go plans (jp-payg-30d, th-payg-15d, vn-payg-15d in the fake catalogue): `POST /orders {plan_id, account}` returns a `payg` object; the wallet deposits USDC into the balance contract through a new optional host function `deposit` (the demo wallet shows a confirmation sheet and refuses to sign anything that is not exactly `open` on the expected contract with the shown values). The backend confirms the deposit by reading the contract over Stellar RPC, never from a client hash, then issues the eSIM (status `active`). A simulated usage feed (USAGE_SIM_INTERVAL_SECONDS, USAGE_SIM_MB) is charged on-chain once per report. The plan closes at expiry, when the deposit runs out, when the user ends it (`POST /orders/{id}/close`), or at once if the supplier fails or the deposit does not match; the rest returns to the user (status `closed` or `refunded`). All operator transactions share the merchant worker loop with refunds. If the contract's operator is not the server's merchant account, these plans are hidden: each developer deploys an own instance with contracts/scripts/deploy-testnet.sh or sets BALANCE_CONTRACT_ID. Details in docs/development.md.\nProven by the verifier on testnet: exactly-once charges across kill -9 restarts (13 reports, 13 charges, no duplicates), expiry close, mismatched deposit rejected and returned, supplier failure returns the full deposit, fixed plans and unmatched refunds unaffected.\nDirector's run after merging, on the committed contract CDPWQNJE…: order ed9309364c61db6e9f4b434e077b1cae bought in the UI, deposit 5 USDC (open e40fc5b0…), three charges (b34cf0b7…, aa36abb1…, 5e98d4b5…) for 75 MB = 0.215625 USDC, ended by user (close bd557807…), returned 4.784375 = deposit minus charges; all five transactions successful on Horizon.\nOpen: anyone who knows the order id can end the plan early (it only returns money to the user). Pay-as-you-go plans that also need the ID check are not supported. Usage is simulated.",
   "claimed_agent": "",
   "claimed_by": "",
   "created_at": "2026-12-02T08:46:09.069917Z",
   "created_by": "axz79",
   "deleted_at": "",
   "source": "agent",
-  "status": "todo",
+  "status": "done",
   "title": "[W4][D3] Connect the balance contract to checkout with simulated usage",
   "uid": "04dbaebefe3d449f9f70fddf5a6a2a93",
-  "updated_at": "2026-12-02T08:46:09.069917Z"
+  "updated_at": "2026-12-08T09:56:50.872026Z"
 }
