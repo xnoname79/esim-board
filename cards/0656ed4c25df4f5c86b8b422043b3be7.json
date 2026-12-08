@@ -1,13 +1,13 @@
 {
-  "body": "Backend done 2026-12-08, merged locally: POST /orders for a plan with kyc_required answers 401 without a valid SEP-10 token and 403 with code `kyc_required` until the account's KYC is ACCEPTED; no order is created. Other plans are unchanged.\nProven: verifier saw 401, 403 and no order rows, then 201 after ACCEPTED. Director's run after merging: kr-10gb-30d returned 401 without a token; after KYC the order was created, paid on testnet (tx 19bf4f5d…) and fulfilled.\nStill to do (in progress): the checkout UI lets the user buy these plans by doing KYC first.",
-  "claimed_agent": "esim-director",
-  "claimed_by": "axz79",
+  "body": "Done 2026-12-08, merged locally (not pushed). Backend: POST /orders for a kyc_required plan gives 401 without a SEP-10 token and 403 `kyc_required` until KYC is ACCEPTED; other plans unchanged. Web: ID-check plans are buyable when the host wallet can sign in; the checkout runs the identity step first (5-step indicator), then review and payment as usual. Hosts without the sign-in function still see these plans as blocked. Plans without the flag make no /auth or /kyc request (asserted in the browser tests).\nProven on testnet: three UI purchases of kr-10gb-30d reached paid or fulfilled after KYC; without a token the API returns 401.",
+  "claimed_agent": "",
+  "claimed_by": "",
   "created_at": "2026-12-02T08:46:09.012806Z",
   "created_by": "axz79",
   "deleted_at": "",
   "source": "agent",
-  "status": "in_progress",
+  "status": "done",
   "title": "[W3][D2] KYC rules per plan: block checkout until KYC is done",
   "uid": "0656ed4c25df4f5c86b8b422043b3be7",
-  "updated_at": "2026-12-08T07:55:33.606826Z"
+  "updated_at": "2026-12-08T08:44:28.089556Z"
 }
