@@ -1,13 +1,13 @@
 {
-  "body": "Today a USDC payment that matches no order (order expired, amount short, memo wrong or missing) is only recorded in the unmatched table; the payer does not get it back. Send it back automatically, once, minus nothing, and never refund non-USDC assets or dust below a minimum.\nDone when: on testnet, a late payment and a short payment are each returned to the payer with a refund tx hash stored next to the unmatched row, and restarting the server does not refund twice.",
-  "claimed_agent": "esim-director",
-  "claimed_by": "axz79",
+  "body": "Done 2026-12-08, merged locally (not pushed). USDC sent to the merchant that confirms no order (late, short, wrong or missing memo, order already paid) is sent back to the sender in full, exactly once, with memo `refund:<start of the original tx hash>`. Order refunds and these refunds share one code path in backend/internal/fulfil and take turns, so they never collide on the merchant's sequence number.\nNever refunded (recorded with the reason): other assets including XLM and other issuers' USDC, failed transactions, the merchant's own payments, payments whose memo starts with `refund:` (stops loops), amounts below MIN_REFUND_USDC (default 0.10), and rows recorded before this feature.\n`make unmatched` shows refund state, hash and reason per row. Rules are in docs/development.md.\nProven by the verifier on testnet: short, late, wrong-memo and double payments each refunded once; XLM and 0.05 USDC not refunded; after 4 restarts exactly one refund per payment and no refund of a refund; order refunds unchanged. Director's run after merging: paid 5.17 for a 5.18 order (tx d49a243c…), refunded in tx 4c24d9b1…, payer's USDC balance 78.43 before and after, order still pending.\nOpen: a refund that cannot be delivered (for example the sender removed their USDC trustline) ends as refund_failed and needs a person; proven by unit test only.",
+  "claimed_agent": "",
+  "claimed_by": "",
   "created_at": "2026-12-08T07:13:52.796293Z",
   "created_by": "axz79",
   "deleted_at": "",
   "source": "agent",
-  "status": "in_progress",
+  "status": "done",
   "title": "[D1] Refund unmatched USDC payments (late, short or wrong memo)",
   "uid": "64f1c7932cb54c52b49b8b5839296107",
-  "updated_at": "2026-12-08T07:56:47.629497Z"
+  "updated_at": "2026-12-08T08:18:25.983864Z"
 }
