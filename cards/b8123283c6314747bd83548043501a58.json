@@ -1,13 +1,13 @@
 {
-  "body": "Contract holds the user's prepaid USDC, charges an agreed per-MB price against usage reports from our backend, and refunds the rest when the plan ends. Backend triggers the refund; the user can trigger it if we do not.\nDone when: contract tests pass and show charges above the deposit or the agreed price are rejected, and the user-triggered refund works; contract deployed on testnet with its address recorded.",
-  "claimed_agent": "",
-  "claimed_by": "",
+  "body": "Contract written and merged locally (52dee38, not pushed): contracts/balance with open, charge, close and plan. 27 tests pass against a real Stellar Asset Contract token; an independent verifier removed each of the four key checks (agreed price, deposit cap, user-before-expiry, report id) and a test failed each time. Interface is described at the end of docs/development.md.\nRules: the user signs the deposit and per-MB price; the operator can never charge above mb * price or above the deposit; the operator can close any time, the user at or after expiry; no upgrade and no way to change operator or token.\nStill open: deploy on testnet and record the contract address. This waits for card 119 (testnet USDC), because the contract is constructed with the USDC token address.\nKnown limit: close pays operator and user in one transaction, so if the user's USDC trustline is removed or frozen, close fails until it is restored.",
+  "claimed_agent": "esim-director",
+  "claimed_by": "axz79",
   "created_at": "2026-12-02T08:46:09.041873Z",
   "created_by": "axz79",
   "deleted_at": "",
   "source": "agent",
-  "status": "todo",
+  "status": "in_progress",
   "title": "[W3][D3] Soroban pay-as-you-go balance contract with tests",
   "uid": "b8123283c6314747bd83548043501a58",
-  "updated_at": "2026-12-02T08:46:09.041873Z"
+  "updated_at": "2026-12-08T06:37:01.222113Z"
 }
