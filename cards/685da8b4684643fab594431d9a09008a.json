@@ -1,13 +1,13 @@
 {
-  "body": "If the supplier order fails after payment, send the USDC back to the payer automatically, once.\nDone when: a forced supplier failure produces a refund tx hash on testnet back to the payer, and a retry does not refund twice.",
+  "body": "Done 2026-12-08, merged locally (not pushed). When the supplier fails for good (or three temporary failures), the amount actually paid, including any overpayment, goes back to the payer in USDC with memo `refund:<order memo>`, and the order becomes `refunded` with `refund_tx_hash`. The signed refund is stored before it is sent and checked on Horizon after a restart, so it can only succeed once. If the refund cannot be delivered (for example the payer removed the trustline) the order ends in `refund_failed` with a reason and needs a manual refund.\nForce a failure with `FAKE_SUPPLIER_FAIL_PLANS=<plan id>`; see docs/development.md.\nProven on testnet: the verifier saw one refund per order after two restarts and a full refund of an overpayment. Director's run after merging: kr-3gb-10d paid 9.19 USDC -> refunded by tx 6844bf81…d3c9; the payer's balance ended exactly 3.83 lower, the price of the one delivered plan.",
   "claimed_agent": "",
   "claimed_by": "",
   "created_at": "2026-12-02T08:46:08.859233Z",
   "created_by": "axz79",
   "deleted_at": "",
   "source": "agent",
-  "status": "todo",
+  "status": "done",
   "title": "[W2][D1] Automatic USDC refund when the supplier order fails",
   "uid": "685da8b4684643fab594431d9a09008a",
-  "updated_at": "2026-12-02T08:46:08.859233Z"
+  "updated_at": "2026-12-08T07:34:11.322321Z"
 }
