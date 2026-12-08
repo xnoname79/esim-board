@@ -1,0 +1,13 @@
+{
+  "body": "Today a USDC payment that matches no order (order expired, amount short, memo wrong or missing) is only recorded in the unmatched table; the payer does not get it back. Send it back automatically, once, minus nothing, and never refund non-USDC assets or dust below a minimum.\nDone when: on testnet, a late payment and a short payment are each returned to the payer with a refund tx hash stored next to the unmatched row, and restarting the server does not refund twice.",
+  "claimed_agent": "",
+  "claimed_by": "",
+  "created_at": "2026-12-08T07:13:52.796293Z",
+  "created_by": "axz79",
+  "deleted_at": "",
+  "source": "agent",
+  "status": "todo",
+  "title": "[D1] Refund unmatched USDC payments (late, short or wrong memo)",
+  "uid": "64f1c7932cb54c52b49b8b5839296107",
+  "updated_at": "2026-12-08T07:13:52.796293Z"
+}

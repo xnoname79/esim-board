@@ -1,13 +1,13 @@
 {
-  "body": "Create an order with a unique memo, then watch the merchant account and confirm a USDC payment that matches the order's amount and memo. Reject wrong asset, wrong amount and replays.\nDone when: a testnet payment marks the order \"paid\" with its tx hash, and tests cover wrong asset, short amount and a reused tx hash.",
-  "claimed_agent": "esim-director",
-  "claimed_by": "axz79",
+  "body": "Done 2026-12-08, merged locally (not pushed). API: GET /plans, POST /orders, GET /orders/{id}; see docs/development.md. Orders live in SQLite. A background watcher follows payments to the merchant account on Horizon testnet and marks an order paid only when the transaction succeeded, the asset is Circle testnet USDC, the text memo matches a pending order, the amount is at least the price, the order had not expired, and the transaction was not used before. Everything else is stored as an unmatched payment with a reason (`make unmatched`).\nProven on testnet by an independent verifier: happy path, payment in XLM, 0.01 USDC short, wrong memo, restart from the stored cursor, and late payment after expiry. The director repeated the happy path after merging: order 3354bc41… paid by tx dfe657f9…7b28.\nDev tool: `make testnet-pay ORDER=<id>` pays an order from the test USER account.\nOpen: unmatched payments (short, late, wrong memo) are recorded but not refunded yet.",
+  "claimed_agent": "",
+  "claimed_by": "",
   "created_at": "2026-12-02T08:46:08.793734Z",
   "created_by": "axz79",
   "deleted_at": "",
   "source": "agent",
-  "status": "in_progress",
+  "status": "done",
   "title": "[W1][D1] Detect and confirm testnet USDC payments",
   "uid": "81794e69ba3242aa872e5efde32a9cd4",
-  "updated_at": "2026-12-08T06:42:24.126260Z"
+  "updated_at": "2026-12-08T07:13:52.754236Z"
 }
