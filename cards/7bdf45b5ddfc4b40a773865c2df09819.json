@@ -1,13 +1,13 @@
 {
-  "body": "Create the service (merchant) account and test user accounts on Stellar testnet, add USDC trustlines and fund them with testnet USDC. Make it a repeatable script.\nDone when: running the script on a clean machine prints account IDs with an XLM and USDC balance, viewable on a testnet explorer.",
-  "claimed_agent": "esim-director",
-  "claimed_by": "axz79",
+  "body": "Done 2026-12-08, merged locally (not pushed). `make testnet-setup` creates or reuses MERCHANT and USER keys in backend/.env.testnet (gitignored), funds them with Friendbot, adds USDC trustlines and tops USER up to 100 USDC. Running it again reuses the same keys.\nUSDC is Circle's official testnet asset, issuer GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5, bought with XLM on the testnet DEX; no faucet or browser needed.\nProven: an independent verifier read both accounts back from Horizon; the director also ran it from scratch after merging and got a new USER with 100 USDC.\nEach developer runs it once and gets their own accounts. If the testnet DEX ever has no USDC, the command says so and points to https://faucet.circle.com.",
+  "claimed_agent": "",
+  "claimed_by": "",
   "created_at": "2026-12-02T08:46:08.727995Z",
   "created_by": "axz79",
   "deleted_at": "",
   "source": "agent",
-  "status": "in_progress",
+  "status": "done",
   "title": "[W1][Setup] Testnet accounts and testnet USDC",
   "uid": "7bdf45b5ddfc4b40a773865c2df09819",
-  "updated_at": "2026-12-08T06:22:39.763587Z"
+  "updated_at": "2026-12-08T06:41:19.260691Z"
 }
