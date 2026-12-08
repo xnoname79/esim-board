@@ -1,13 +1,13 @@
 {
-  "body": "SEP-10 web auth with the user's Stellar account, and a stellar.toml that publishes WEB_AUTH_ENDPOINT, KYC_SERVER and SIGNING_KEY.\nDone when: the Stellar SDK's SEP-10 client gets a JWT from our server on testnet, and the toml is served at /.well-known/stellar.toml.",
-  "claimed_agent": "esim-director",
-  "claimed_by": "axz79",
+  "body": "Done 2026-12-08, merged locally (not pushed). GET /.well-known/stellar.toml publishes SIGNING_KEY, WEB_AUTH_ENDPOINT and KYC_SERVER. GET /auth and POST /auth implement SEP-10 with the Go SDK's own verification and return a 1-hour HS256 JWT; each challenge works once. `make testnet-setup` now also creates SIGNING_SECRET and JWT_SECRET (run it again after pulling).\nProven: the verifier completed SEP-10 with the JavaScript Stellar SDK (a different implementation), and wrong signer, replay, tampered token and `alg: none` were all rejected. Director's run after merging: `make testnet-kyc` signed in as the test USER.",
+  "claimed_agent": "",
+  "claimed_by": "",
   "created_at": "2026-12-02T08:46:08.945373Z",
   "created_by": "axz79",
   "deleted_at": "",
   "source": "agent",
-  "status": "in_progress",
+  "status": "done",
   "title": "[W3][D2] SEP-10 sign-in and stellar.toml (SEP-1)",
   "uid": "35776c051f144b43955e818e9142c9aa",
-  "updated_at": "2026-12-08T07:34:11.379160Z"
+  "updated_at": "2026-12-08T07:55:33.554665Z"
 }
