@@ -1,5 +1,5 @@
 {
-  "body": "Contract written and merged locally (52dee38, not pushed): contracts/balance with open, charge, close and plan. 27 tests pass against a real Stellar Asset Contract token; an independent verifier removed each of the four key checks (agreed price, deposit cap, user-before-expiry, report id) and a test failed each time. Interface is described at the end of docs/development.md.\nRules: the user signs the deposit and per-MB price; the operator can never charge above mb * price or above the deposit; the operator can close any time, the user at or after expiry; no upgrade and no way to change operator or token.\nStill open: deploy on testnet and record the contract address. This waits for card 119 (testnet USDC), because the contract is constructed with the USDC token address.\nKnown limit: close pays operator and user in one transaction, so if the user's USDC trustline is removed or frozen, close fails until it is restored.",
+  "body": "Done 2026-12-08, merged locally (not pushed).\nContract: contracts/balance (open, charge, close, plan), 27 tests against a real Stellar Asset Contract token; the verifier removed each key check and a test failed each time.\nTestnet deployment: contract CDPWQNJE5AI23DW4C4BUG5IH3YNWYWLZJ4L54IFDNYOYIKHOZEWFAK4K, recorded in contracts/deployments/testnet.json (wasm hash faa268bd…897cb8, token = Circle testnet USDC contract CBIELTK6…DAMA, deploy tx 437419bf…90c8). Operator is the MERCHANT account from the director's backend/.env.testnet.\nProof on testnet with real testnet USDC: open 2be31eb5…, three charges, close 8f9b0d75…; user paid exactly 0.75 USDC, operator received exactly 0.75, contract back to 0. Charges above the agreed price and above the deposit were rejected (errors #9 and #10). The verifier also proved the user-close path: early close rejected (#12), close after expiry succeeded with only the user's signature.\nScripts: contracts/scripts/deploy-testnet.sh and demo-testnet.sh (add --user-close); see contracts/README.md.\nNote for teammates: `make testnet-setup` gives each developer their own MERCHANT, which is not the operator of this deployment. Run deploy-testnet.sh for your own instance (do not commit the changed testnet.json), or get the shared operator key from the team.\nKnown limit: close pays operator and user in one transaction, so a removed or frozen user trustline blocks close until restored.",
   "claimed_agent": "",
   "claimed_by": "",
   "created_at": "2026-12-02T08:46:09.041873Z",
@@ -9,5 +9,5 @@
   "status": "done",
   "title": "[W3][D3] Soroban pay-as-you-go balance contract with tests",
   "uid": "b8123283c6314747bd83548043501a58",
-  "updated_at": "2026-12-08T06:39:59.718121Z"
+  "updated_at": "2026-12-08T07:04:16.776879Z"
 }
