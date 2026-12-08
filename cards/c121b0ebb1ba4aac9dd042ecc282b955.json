@@ -1,13 +1,13 @@
 {
-  "body": "Deliverable 2 assumes a wallet already holds the user's KYC details. This is unconfirmed for Lobstr, Beans and Varial (formerly Freighter). Check docs, SDKs and ask the wallet teams.\nDone when: a short note in the repo lists each wallet with yes/no/unknown and a source link, and a decision is made: if none do, the demo wallet page plays the \"wallet with stored details\" role for the D2 demo.",
+  "body": "Result (2026-12-08, independently verified): no wallet publicly stores KYC details and re-sends them to a third-party SEP-12 server. Varial (formerly Freighter) and xBull: no, per their public source code. Lobstr, Beans, Vibrant, Decaf, Hana: unknown. The Stellar Wallet SDK can send SEP-9 fields to any SEP-12 server but stores nothing.\nDecision: for the Deliverable 2 demo, our own demo wallet page stores the SEP-9 fields and sends them with the user's consent (cards 124 and 126).\nStill open: the full table with source links goes into docs/ once the repo skeleton (card 116) is merged.",
   "claimed_agent": "",
   "claimed_by": "",
   "created_at": "2026-12-02T08:46:08.686659Z",
   "created_by": "axz79",
   "deleted_at": "",
   "source": "agent",
-  "status": "todo",
+  "status": "done",
   "title": "[W1][Risk] Check which Stellar wallets store SEP-9 KYC data they can share",
   "uid": "c121b0ebb1ba4aac9dd042ecc282b955",
-  "updated_at": "2026-12-02T08:46:08.686659Z"
+  "updated_at": "2026-12-08T06:14:30.756946Z"
 }

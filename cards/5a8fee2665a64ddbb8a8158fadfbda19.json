@@ -1,13 +1,13 @@
 {
   "body": "Choose the stack for the backend, the embeddable web module and the Soroban contract (Rust). Create the public GitHub repo, add a README, build and test commands, and CI that runs them. Record the commands in the director playbook.\nDone when: the public repo URL exists, CI is green on main, and a fresh clone builds and runs the empty test suite with the documented commands.\nAlso put the repo URL in the SOW Google Doc (the \"Project's Github\" row).",
-  "claimed_agent": "",
-  "claimed_by": "",
+  "claimed_agent": "esim-director",
+  "claimed_by": "axz79",
   "created_at": "2026-12-02T08:46:08.611599Z",
   "created_by": "axz79",
   "deleted_at": "",
   "source": "agent",
-  "status": "todo",
+  "status": "in_progress",
   "title": "[W1][Setup] Agree the stack and set up the public repository",
   "uid": "5a8fee2665a64ddbb8a8158fadfbda19",
-  "updated_at": "2026-12-02T08:46:08.611599Z"
+  "updated_at": "2026-12-08T06:04:40.314669Z"
 }
